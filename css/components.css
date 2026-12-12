@@ -1,0 +1,762 @@
+/* ==========================================================================
+   TÍTULOS DE SEÇÃO
+   ========================================================================== */
+
+.section-eyebrow {
+  font-family: var(--font-script);
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-mustard);
+}
+
+.section-title {
+  font-size: var(--text-h2);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   BOTÕES
+   Botão "carimbo": sombra sólida deslocada, ecoando a faixa do logotipo.
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: var(--text-base);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.btn__icon {
+  flex-shrink: 0;
+}
+
+.btn--sm {
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.btn--lg {
+  min-height: 3.5rem;
+  padding-inline: var(--space-5);
+  font-size: var(--text-lg);
+}
+
+.btn--primary {
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-mustard-hover);
+}
+
+.btn--dark {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  box-shadow: 0 0.375rem 0 var(--color-coffee);
+}
+
+.btn--dark:hover {
+  background-color: var(--color-coffee);
+}
+
+.btn--primary:active,
+.btn--dark:active {
+  box-shadow: 0 0.125rem 0 var(--color-mustard-deep);
+  transform: translateY(0.25rem);
+}
+
+.btn--ghost {
+  border-color: var(--color-coffee-line);
+  color: var(--color-cream);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-mustard);
+  color: var(--color-mustard);
+}
+
+/* Link de pedido sem número configurado: visível, porém inativo. */
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.btn--primary[aria-disabled="true"]:hover {
+  background-color: var(--color-mustard);
+}
+
+.btn--dark[aria-disabled="true"]:hover {
+  background-color: var(--color-ink);
+}
+
+.btn[aria-disabled="true"]:active {
+  transform: none;
+}
+
+/* ==========================================================================
+   BOTÃO DE MENU (MOBILE)
+   ========================================================================== */
+
+.nav-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid var(--color-coffee-line);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+/* Necessário porque "display: inline-grid" acima sobrepõe o [hidden] da base. */
+.nav-toggle[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+}
+
+.nav-toggle:hover {
+  border-color: var(--color-mustard);
+}
+
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  display: block;
+  width: 1.125rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-quick) var(--ease-out);
+}
+
+.nav-toggle__bars {
+  position: relative;
+}
+
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle__bars::before {
+  transform: translateY(-6px);
+}
+
+.nav-toggle__bars::after {
+  transform: translateY(6px);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars {
+  background-color: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::before {
+  background-color: var(--color-cream);
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::after {
+  background-color: var(--color-cream);
+  transform: rotate(-45deg);
+}
+
+/* ==========================================================================
+   ETIQUETA DE CAMADA (lista de ingredientes)
+   ========================================================================== */
+
+.layer-tag {
+  counter-increment: layer;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-block: var(--space-1);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.layer-tag::before {
+  content: counter(layer, decimal-leading-zero);
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.8em;
+  color: var(--color-mustard);
+}
+
+@media (min-width: 900px) {
+  .layer-tag {
+    gap: var(--space-3);
+    padding-block: 0.375rem;
+    border-bottom: 1px solid var(--color-coffee-line);
+    font-size: 1.0625rem;
+  }
+}
+
+/* ==========================================================================
+   ITEM DO CARDÁPIO (gerado por js/main.js a partir de MENU_SECTIONS)
+   ========================================================================== */
+
+/* Base do item; as variantes --detailed (burgers) e --row (demais) definem o layout. */
+.menu-item {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Item com ingredientes (burgers): bloco próprio, botão sempre no rodapé. */
+.menu-item--detailed {
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-coffee-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-coffee);
+}
+
+@media (min-width: 600px) {
+  .menu-item--detailed {
+    padding: var(--space-4);
+  }
+}
+
+.menu-item__order {
+  justify-self: start;
+}
+
+.menu-item__order:disabled {
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.menu-item__qty {
+  min-width: 1.5rem;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-size: var(--text-sm);
+  line-height: 1.5rem;
+}
+
+.menu-item__qty[hidden] {
+  display: none;
+}
+
+/* Item em linha (adicionais, acompanhamentos, bebidas): nome, preço e botão numa linha só. */
+.menu-item--row {
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-coffee-line);
+}
+
+/* Coluna do botão só quando há botão: nos adicionais o preço vai até a borda. */
+.menu-item--row:has(> .menu-item__order) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.menu-item--row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.menu-item--row:first-child {
+  padding-top: 0;
+}
+
+.menu-item--row .menu-item__name {
+  font-size: var(--text-base);
+}
+
+.menu-item--row .menu-item__price {
+  font-size: var(--text-base);
+}
+
+/* No celular o botão da linha vira só o ícone (44px); o texto "Pedir" segue no nome acessível. */
+.menu-item--row .menu-item__order {
+  justify-self: end;
+  min-width: 2.75rem;
+  padding-inline: var(--space-2);
+}
+
+/* Telas muito estreitas: preço sempre abaixo do nome, sem pontilhado, para que
+   nenhuma palavra quebre no meio ("Caramelizada", "Coca-Cola") e todas as linhas fiquem iguais. */
+@media (max-width: 399px) {
+  .menu-item--row .menu-item__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+
+  .menu-item--row .menu-item__head::after {
+    display: none;
+  }
+
+  .menu-item--row .menu-item__name {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 479px) {
+  .menu-item--row .menu-item__order-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 480px) {
+  .menu-item--row .menu-item__order {
+    padding-inline: var(--space-3);
+  }
+
+  .menu-item--row .menu-item__name {
+    font-size: var(--text-lg);
+  }
+}
+
+.menu-item__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+@media (min-width: 400px) {
+  .menu-item__head {
+    gap: var(--space-3);
+  }
+}
+
+/* Abaixo de 400px, fonte menor: nomes de uma palavra só ("Diminêutron") quebravam no meio. */
+.menu-item__name {
+  font-size: var(--text-lg);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 400px) {
+  .menu-item__name {
+    font-size: var(--text-xl);
+  }
+}
+
+/* Linha pontilhada de cardápio de balcão entre o nome e o preço. */
+.menu-item__head::after {
+  content: "";
+  order: 1;
+  flex: 1 1 1rem;
+  min-width: 1rem;
+  border-bottom: 2px dotted var(--color-coffee-line);
+  transform: translateY(-0.3em);
+}
+
+.menu-item__price {
+  order: 2;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-mustard);
+}
+
+/* ==========================================================================
+   INGREDIENTES (etiquetas do cardápio)
+   ========================================================================== */
+
+.ingredient-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.ingredient {
+  padding: var(--space-1) 0.75rem;
+  border: 1px solid var(--color-coffee-line);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  color: var(--color-cream-muted);
+}
+
+/* ==========================================================================
+   CARRINHO — botão flutuante
+   Discreto de propósito: fundo escuro e contorno, sem competir com o cardápio.
+   ========================================================================== */
+
+.cart-fab {
+  position: fixed;
+  right: var(--space-3);
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-cart);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  max-width: calc(100% - 2 * var(--space-3));
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border: 1px solid var(--color-mustard-deep);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.cart-fab:hover {
+  border-color: var(--color-mustard);
+}
+
+.cart-fab[hidden] {
+  display: none;
+}
+
+.cart-fab__count {
+  min-width: 2rem;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+  line-height: 2rem;
+  text-align: center;
+}
+
+/* Com pedido em andamento, o botão não encobre o rodapé nem o elemento focado. */
+html.has-cart {
+  scroll-padding-bottom: 5rem;
+}
+
+.has-cart .site-footer {
+  padding-bottom: calc(var(--space-6) + 4rem);
+}
+
+/* ==========================================================================
+   CARRINHO — revisão do pedido
+   Folha que sobe do rodapé no celular; janela centralizada em telas maiores.
+   ========================================================================== */
+
+.cart {
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 1px solid var(--color-coffee-line);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background-color: var(--color-surface);
+  color: var(--color-cream);
+}
+
+.cart::backdrop {
+  background-color: rgb(0 0 0 / 0.7);
+}
+
+.cart[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 600px) {
+  .cart {
+    width: 30rem;
+    margin: auto;
+    border-radius: var(--radius-sm);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cart[open] {
+    animation: cart-in var(--dur-base) var(--ease-out);
+  }
+}
+
+@keyframes cart-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* A página não rola por trás da janela aberta. */
+html:has(.cart[open]) {
+  overflow: hidden;
+}
+
+.cart__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cart__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-coffee-line);
+}
+
+.cart__title {
+  font-size: var(--text-xl);
+  text-transform: uppercase;
+}
+
+.cart__close,
+.cart__step,
+.cart__remove,
+.cart__clear {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cart__close {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.cart__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-3);
+}
+
+.cart__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-coffee-line);
+}
+
+.cart__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cart__unit {
+  grid-column: 1;
+  font-size: var(--text-sm);
+  color: var(--color-cream-muted);
+}
+
+.cart__subtotal {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  font-family: var(--font-display);
+  color: var(--color-mustard);
+}
+
+.cart__controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cart__stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-coffee-line);
+  border-radius: var(--radius-pill);
+}
+
+.cart__step {
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-mustard);
+  border-radius: 50%;
+}
+
+.cart__step:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.cart__qty {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.cart__remove,
+.cart__clear {
+  font-size: var(--text-sm);
+  color: var(--color-cream-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cart__hint {
+  padding-block: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-cream-muted);
+}
+
+.cart__footer {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-coffee-line);
+}
+
+.cart__footer[hidden] {
+  display: none;
+}
+
+.cart__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-1);
+}
+
+.cart__total strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  color: var(--color-mustard);
+}
+
+.cart__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  text-align: center;
+  color: var(--color-cream-muted);
+}
+
+.cart__empty[hidden] {
+  display: none;
+}
+
+.cart__empty-icon {
+  color: var(--color-mustard);
+}
+
+.cart__empty-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  color: var(--color-cream);
+}
+
+/* ==========================================================================
+   CARRINHO — botão do header
+   No celular fica ao lado do menu; no desktop, depois da navegação.
+   ========================================================================== */
+
+.header-cart {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  margin-left: auto;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--color-mustard);
+  border-radius: var(--radius-pill);
+  background-color: rgb(232 160 32 / 0.1);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.header-cart:hover {
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+}
+
+.header-cart[hidden] {
+  display: none;
+}
+
+.header-cart__icon {
+  color: var(--color-mustard);
+}
+
+.header-cart:hover .header-cart__icon {
+  color: inherit;
+}
+
+.header-cart__count {
+  min-width: 1.5rem;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.header-cart:hover .header-cart__count {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.header-cart__count[hidden] {
+  display: none;
+}
+
+.site-header .nav-toggle {
+  order: 2;
+}
+
+@media (min-width: 768px) {
+  .header-cart {
+    margin-left: 0;
+  }
+
+  .site-header .nav-toggle {
+    display: none;
+  }
+}

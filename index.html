@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimi's Burguer | Hambúrguer montado camada por camada</title>
+    <meta name="description"
+        content="Dimi's Burguer: pão com gergelim, carne grelhada, cheddar derretido e bacon crocante. Conheça o burger camada por camada e faça seu pedido pelo WhatsApp.">
+    <meta name="theme-color" content="#0e0b08">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dimi's Burguer">
+    <meta property="og:description"
+        content="Pão com gergelim, carne grelhada, cheddar derretido e bacon crocante. Peça pelo WhatsApp.">
+    <meta property="og:image" content="assets/images/burger-fechado-864.jpg">
+    <meta property="og:locale" content="pt_BR">
+
+    <link rel="icon" type="image/webp" href="assets/images/logo-dimis-160.webp">
+    <link rel="preload" href="assets/fonts/alfa-slab-one-latin-400-normal.woff2" as="font" type="font/woff2"
+        crossorigin>
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <script src="js/vendor/gsap.min.js" defer></script>
+    <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/cardapio.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ==========================================================================
+         HEADER
+         ========================================================================== -->
+    <header class="site-header" data-header>
+        <div class="container site-header__inner">
+            <a class="site-header__brand" href="#inicio" aria-label="Dimi's Burguer, voltar ao início">
+                <img src="assets/images/logo-dimis-160.webp" width="160" height="145" alt="">
+            </a>
+
+            <!-- Revelado por js/main.js: sem JS o botão não teria função. -->
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"
+                data-nav-toggle hidden>
+                <span class="nav-toggle__bars" aria-hidden="true"></span>
+                <span class="visually-hidden">Abrir menu</span>
+            </button>
+
+            <nav class="site-nav" id="menu-principal" aria-label="Principal" data-nav>
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="#camadas">O burger</a></li>
+                    <li data-menu-only hidden><a class="site-nav__link" href="#cardapio">Cardápio</a></li>
+                    <li><a class="site-nav__link" href="#pedir">Pedir</a></li>
+                </ul>
+            </nav>
+
+            <!-- Abre o pedido. Revelado por js/cart.js: sem ele o botão não teria função. -->
+            <button class="header-cart" type="button" aria-haspopup="dialog" data-cart-open hidden>
+                <svg class="header-cart__icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                    <use href="#icon-bag"></use>
+                </svg>
+                <span>Meu pedido</span>
+                <span class="header-cart__count" aria-hidden="true" data-cart-count hidden></span>
+                <span class="visually-hidden" data-cart-count-text></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ==========================================================================
+             HERO
+             ========================================================================== -->
+        <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+            <div class="container hero__inner">
+                <div class="hero__copy">
+                    <p class="hero__eyebrow" data-hero-item>
+                        <span class="script">burguer</span> de verdade
+                    </p>
+                    <h1 class="hero__title" id="hero-titulo" data-hero-item>
+                        Fome grande<br> pede <span class="hero__title-accent">Dimi's.</span>
+                    </h1>
+                    <p class="hero__lead" data-hero-item>
+                        Pão com gergelim, carne grelhada, cheddar derretendo e bacon crocante.
+                        Tudo empilhado do jeito que um hambúrguer tem que ser.
+                    </p>
+                    <div class="hero__actions" data-hero-item>
+                        <a class="btn btn--primary" data-whatsapp aria-disabled="true">
+                            <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+                                <use href="#icon-whatsapp"></use>
+                            </svg>
+                            <span data-whatsapp-label>Pedir no WhatsApp</span>
+                        </a>
+                        <a class="btn btn--ghost" href="#camadas">Ver camada por camada</a>
+                    </div>
+                </div>
+
+                <div class="hero__visual">
+                    <span class="hero__glow" aria-hidden="true"></span>
+                    <picture>
+                        <source type="image/webp"
+                            srcset="assets/images/burger-fechado-480.webp 480w, assets/images/burger-fechado-864.webp 864w"
+                            sizes="(min-width: 1024px) 46vw, 90vw">
+                        <img class="hero__image" src="assets/images/burger-fechado-864.jpg" width="864" height="1152"
+                            fetchpriority="high" data-hero-image
+                            alt="Hambúrguer Dimi's com pão de gergelim, cebola roxa, picles, tomate, alface, bacon, cheddar derretido e carne grelhada">
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             FAIXA DE INGREDIENTES
+             ========================================================================== -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker__track">
+                <span>Pão com gergelim</span><span>Carne grelhada</span><span>Cheddar derretido</span>
+                <span>Bacon crocante</span><span>Alface</span><span>Tomate</span><span>Picles</span>
+                <span>Cebola roxa</span><span>Molho</span>
+                <span>Pão com gergelim</span><span>Carne grelhada</span><span>Cheddar derretido</span>
+                <span>Bacon crocante</span><span>Alface</span><span>Tomate</span><span>Picles</span>
+                <span>Cebola roxa</span><span>Molho</span>
+            </div>
+        </div>
+
+        <!-- ==========================================================================
+             CAMADA POR CAMADA (seção-assinatura)
+             ========================================================================== -->
+        <section class="layers" id="camadas" aria-labelledby="camadas-titulo">
+            <div class="layers__pin" data-layers>
+                <div class="container layers__inner">
+                    <header class="layers__header">
+                        <p class="section-eyebrow">Anatomia do burger</p>
+                        <h2 class="section-title" id="camadas-titulo">Camada por camada</h2>
+                        <p class="layers__intro">
+                            Abra o burger e veja o que vai dentro de cada mordida.
+                        </p>
+                    </header>
+
+                    <div class="layers__stage">
+                        <span class="layers__glow" aria-hidden="true"></span>
+                        <figure class="layers__figure layers__figure--closed" data-layers-closed>
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/images/burger-fechado-480.webp 480w, assets/images/burger-fechado-864.webp 864w"
+                                    sizes="(min-width: 900px) 34vw, 80vw">
+                                <img src="assets/images/burger-fechado-864.jpg" width="864" height="1152"
+                                    loading="lazy" decoding="async" alt="Hambúrguer Dimi's montado, visto de frente">
+                            </picture>
+                            <figcaption>Montado</figcaption>
+                        </figure>
+                        <figure class="layers__figure layers__figure--open" data-layers-open>
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/images/burger-aberto-480.webp 480w, assets/images/burger-aberto-864.webp 864w"
+                                    sizes="(min-width: 900px) 34vw, 80vw">
+                                <img src="assets/images/burger-aberto-864.jpg" width="864" height="1152"
+                                    loading="lazy" decoding="async"
+                                    alt="O mesmo hambúrguer com as camadas separadas no ar: pão, cebola roxa, picles, tomate, alface, bacon, cheddar, carne, molho e pão">
+                            </picture>
+                            <figcaption>Aberto</figcaption>
+                        </figure>
+                    </div>
+
+                    <ol class="layers__list" aria-label="Ingredientes, de cima para baixo">
+                        <li class="layer-tag" data-layer-tag><span class="layer-tag__name">Pão com gergelim</span></li>
+                        <li class="layer-tag" data-layer-tag><span class="layer-tag__name">Cebola roxa</span></li>
+                        <li class="layer-tag" data-layer-tag><span class="layer-tag__name">Picles</span></li>
+                        <li class="layer-tag" data-layer-tag><span class="layer-tag__name">Tomate</span></li>
+                        <li class="layer-tag" data-layer-tag><span class="layer-tag__name">Alface</span></li>
+                        <li class="layer-tag" data-layer-tag><span class="layer-tag__name">Bacon</span></li>
+                        <li class="layer-tag" data-layer-tag><span class="layer-tag__name">Cheddar derretido</span></li>
+                        <li class="layer-tag" data-layer-tag><span class="layer-tag__name">Carne grelhada</span></li>
+                        <li class="layer-tag" data-layer-tag><span class="layer-tag__name">Molho</span></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             CARDÁPIO (gerado a partir de MENU_SECTIONS, js/main.js; oculto se vazio)
+             ========================================================================== -->
+        <section class="menu" id="cardapio" aria-labelledby="cardapio-titulo" data-menu hidden>
+            <div class="container">
+                <header class="menu__header">
+                    <p class="section-eyebrow">Pra escolher sem pressa</p>
+                    <h2 class="section-title" id="cardapio-titulo">Cardápio</h2>
+                </header>
+                <div class="menu__groups" data-menu-groups></div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             CTA FINAL
+             ========================================================================== -->
+        <section class="order" id="pedir" aria-labelledby="pedir-titulo">
+            <div class="container order__inner">
+                <img class="order__logo" src="assets/images/logo-dimis-320.webp"
+                    srcset="assets/images/logo-dimis-320.webp 320w, assets/images/logo-dimis-640.webp 640w"
+                    sizes="(min-width: 768px) 280px, 220px" width="320" height="291" loading="lazy"
+                    decoding="async" alt="Logotipo Dimi's Burguer">
+                <div class="order__copy">
+                    <h2 class="order__title" id="pedir-titulo">Bateu a fome?</h2>
+                    <p class="order__lead">
+                        Chama a gente no WhatsApp, conta o que você quer e a gente cuida do resto.
+                    </p>
+                    <a class="btn btn--dark btn--lg" data-whatsapp aria-disabled="true">
+                        <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                            <use href="#icon-whatsapp"></use>
+                        </svg>
+                        <span data-whatsapp-label>Pedir no WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p class="site-footer__brand">Dimi's <span class="script">burguer</span></p>
+            <!-- TODO: incluir endereço, horário de funcionamento e redes sociais quando fornecidos. -->
+            <p class="site-footer__copy">© <span data-year>2026</span> Dimi's Burguer.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         CARRINHO (js/cart.js)
+         ========================================================================== -->
+    <button class="cart-fab" type="button" aria-haspopup="dialog" data-cart-open data-cart-fab hidden>
+        <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+            <use href="#icon-whatsapp"></use>
+        </svg>
+        <span>Finalizar no WhatsApp</span>
+        <span class="cart-fab__count" aria-hidden="true" data-cart-count></span>
+        <span class="visually-hidden" data-cart-count-text></span>
+    </button>
+
+    <p class="visually-hidden" role="status" data-cart-status></p>
+
+    <dialog class="cart" aria-labelledby="carrinho-titulo" data-cart>
+        <div class="cart__panel">
+            <header class="cart__header">
+                <h2 class="cart__title" id="carrinho-titulo">Seu pedido</h2>
+                <button class="cart__close" type="button" data-cart-close>
+                    <span aria-hidden="true">×</span>
+                    <span class="visually-hidden">Fechar e voltar ao cardápio</span>
+                </button>
+            </header>
+
+            <div class="cart__body">
+                <div class="cart__empty" data-cart-empty hidden>
+                    <svg class="cart__empty-icon" aria-hidden="true" viewBox="0 0 24 24" width="48" height="48">
+                        <use href="#icon-bag"></use>
+                    </svg>
+                    <p class="cart__empty-title">Seu carrinho está vazio</p>
+                    <p>A chapa está esperando! Escolha um burger no cardápio e toque em “Adicionar”.</p>
+                    <a class="btn btn--primary btn--sm" href="#cardapio" data-cart-browse>Ver o cardápio</a>
+                </div>
+                <ul class="cart__list" data-cart-list></ul>
+                <p class="cart__hint" data-cart-hint hidden>Na conversa, diga em qual burger vai cada adicional.</p>
+            </div>
+
+            <footer class="cart__footer" data-cart-footer>
+                <p class="cart__total"><span>Total</span> <strong data-cart-total></strong></p>
+                <a class="btn btn--primary cart__send" data-cart-send>
+                    <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+                        <use href="#icon-whatsapp"></use>
+                    </svg>
+                    Enviar no WhatsApp
+                </a>
+                <button class="cart__clear" type="button" data-cart-clear>Limpar pedido</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <!-- Ícone WhatsApp (marca registrada da Meta, uso como indicação do canal de contato) -->
+    <svg class="visually-hidden" aria-hidden="true" focusable="false">
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z" />
+        </symbol>
+        <symbol id="icon-bag" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="M5 8h14l-1 12.5H6L5 8Zm3.5 2V7a3.5 3.5 0 0 1 7 0v3" />
+        </symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M12 5v14M5 12h14" />
+        </symbol>
+    </svg>
+</body>
+
+</html>
