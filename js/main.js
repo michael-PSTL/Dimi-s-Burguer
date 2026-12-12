@@ -12,8 +12,8 @@
      Itens e preços ficam em js/cardapio.js.
      ========================================================================== */
 
-  // Definido em js/config.js, que não é versionado (modelo em js/config.example.js).
-  const WHATSAPP_NUMBER = window.DIMI_CONFIG?.whatsappNumber ?? "";
+  // Número do WhatsApp com DDI + DDD, só dígitos: (98) 99248-7963.
+  const WHATSAPP_NUMBER = "5598992487963";
 
   const WHATSAPP_MESSAGE = "Olá, Dimi's Burguer! Gostaria de fazer um pedido.";
 
